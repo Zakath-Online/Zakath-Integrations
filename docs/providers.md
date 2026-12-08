@@ -26,9 +26,9 @@ Copy this into the provider proposal issue.
 
 ## Data source attribution
 
-Every quote carries `source.attribution`. Presentation layers such as zakath-web must display it wherever a provider's data is shown, and must show the `asOf` time next to the value.
+Every quote carries `source.attribution`. Presentation layers such as Zakath-Web must display it wherever a provider's data is shown, and must show the `asOf` time next to the value.
 
 ## Open research questions
 
-- Which reference purity a methodology requires for gold and silver nisab. That is a scholarly question, tracked in zakath-methodologies.
+- Which reference purity a methodology requires for gold and silver nisab. That is a scholarly question, tracked in Zakath-Methodologies.
 - Whether to use spot, retail or local-market prices for Sri Lanka. This needs both scholarly and product input.

@@ -1,6 +1,6 @@
 /**
  * Data contracts for valuation data. Quote shapes are structurally compatible with
- * `ExchangeRate` and `MetalPrice` in zakath-engine, so normalised quotes can be passed
+ * `ExchangeRate` and `MetalPrice` in Zakath-Engine, so normalised quotes can be passed
  * to the engine directly. Amounts are decimal strings, never JS numbers.
  */
 

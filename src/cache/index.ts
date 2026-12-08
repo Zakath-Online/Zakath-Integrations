@@ -1,4 +1,8 @@
 import type {
+  FinancialDataProvider,
+  SecurityPriceQuote,
+} from '../providers/financial-data/index.js';
+import type {
   Clock,
   ExchangeRateProvider,
   ExchangeRateQuote,
@@ -53,6 +57,25 @@ export function withExchangeRateCache(
     getExchangeRate: (base, quote, signal) =>
       cachedFetch(`${provider.info.id}:${base}:${quote}`, () =>
         provider.getExchangeRate(base, quote, signal),
+      ),
+  };
+}
+
+/** Wraps a security price provider with a freshness-aware cache. The provider's `info` is unchanged. */
+export function withSecurityPriceCache(
+  provider: FinancialDataProvider,
+  options: CacheOptions<SecurityPriceQuote>,
+): FinancialDataProvider {
+  const cachedFetch = createCachedFetch<SecurityPriceQuote>({
+    maxAgeMs: options.maxAgeMs,
+    store: options.store ?? createMemoryStore(),
+    ...(options.now ? { now: options.now } : {}),
+  });
+  return {
+    info: provider.info,
+    getSecurityPrice: (instrument, signal) =>
+      cachedFetch(`${provider.info.id}:${instrument}`, () =>
+        provider.getSecurityPrice(instrument, signal),
       ),
   };
 }

@@ -1,4 +1,4 @@
-# Contributing to zakath-integrations
+# Contributing to Zakath-Integrations
 
 Please read the [organisation contribution guide](https://github.com/Zakath-Online/.github/blob/main/CONTRIBUTING.md) and the [Code of Conduct](https://github.com/Zakath-Online/.github/blob/main/CODE_OF_CONDUCT.md) first.
 

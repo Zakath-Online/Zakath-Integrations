@@ -11,7 +11,7 @@ import type {
  * Planned: securities and fund pricing for share and investment valuation.
  *
  * Interface only. No provider is selected or implemented. How share holdings are
- * valued for Zakat is itself awaiting scholarly review (see zakath-methodologies,
+ * valued for Zakat is itself awaiting scholarly review (see Zakath-Methodologies,
  * asset-categories/shares-and-investments.md), so this contract may change.
  */
 export interface SecurityPriceQuote {

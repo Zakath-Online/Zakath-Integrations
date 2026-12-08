@@ -3,6 +3,21 @@
   "version": "0.1.0",
   "description": "Provider-independent adapters for gold, silver, currency and financial valuation data.",
   "license": "Apache-2.0",
+  "author": "Zakath Online contributors",
+  "homepage": "https://docs.zakath.online/integrations",
+  "bugs": {
+    "url": "https://github.com/Zakath-Online/Zakath-Integrations/issues"
+  },
+  "keywords": [
+    "zakat",
+    "gold-price",
+    "silver-price",
+    "exchange-rates",
+    "nisab",
+    "data-providers",
+    "typescript",
+    "open-source"
+  ],
   "private": true,
   "type": "module",
   "main": "./dist/index.js",
@@ -18,7 +33,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Zakath-Online/zakath-integrations.git"
+    "url": "git+https://github.com/Zakath-Online/Zakath-Integrations.git"
   },
   "engines": {
     "node": ">=22.12.0"

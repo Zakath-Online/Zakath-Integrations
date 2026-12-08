@@ -29,6 +29,6 @@ Providers return `ProviderResult<T>` and never throw for data problems:
 | `stale`            | Older than `maxAgeMs`                                |
 | `not_supported`    | Provider does not offer this metal, currency or pair |
 
-## Compatibility with zakath-engine
+## Compatibility with Zakath-Engine
 
-`MetalPriceQuote` and `ExchangeRateQuote` are structurally assignable to the engine's `MetalPrice` and `ExchangeRate`. The extra fields (`purity`, `source.attribution`) are kept for display and auditing. Changing a contract is a breaking change and needs a coordinated PR in zakath-engine.
+`MetalPriceQuote` and `ExchangeRateQuote` are structurally assignable to the engine's `MetalPrice` and `ExchangeRate`. The extra fields (`purity`, `source.attribution`) are kept for display and auditing. Changing a contract is a breaking change and needs a coordinated PR in Zakath-Engine.

@@ -18,6 +18,28 @@ if (!result.ok) {
 
 Pass `result.value` into the engine's `metalPrices` (or `exchangeRates`) input. The engine runs its own freshness check against the assessment date, so stale data is rejected twice: once at fetch time and once at calculation time.
 
+## Caching quotes
+
+Wrap any provider to reuse fresh quotes and reduce calls to rate-limited services:
+
+```ts
+import { createMemoryStore, withMetalPriceCache } from '@zakath-online/integrations';
+
+const cachedGold = withMetalPriceCache(goldProvider, {
+  maxAgeMs: 15 * 60 * 1000, // never serve a cached quote older than this
+  store: createMemoryStore(500), // optional; any QuoteCacheStore works
+});
+```
+
+The cache follows these rules:
+
+- **Freshness first.** A cached quote is served only while `checkStaleness` accepts it. Otherwise the provider is asked again.
+- **Failures are not cached.** Neither are quotes that are already stale when they arrive.
+- **One request per key.** Concurrent requests for the same metal and currency, or currency pair, share a single provider call.
+- **Pluggable storage.** `createMemoryStore` suits a single process. Implement `QuoteCacheStore` to share a cache between instances.
+
+Use `withExchangeRateCache` for exchange rate providers in the same way.
+
 ## Implementing a provider
 
 ```ts

@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: If you use this work, please cite it using the metadata below.
+type: software
+title: 'Zakath-Integrations'
+abstract: 'Provider-independent adapters for gold, silver and currency data.'
+authors:
+  - name: Zakath Online contributors
+repository-code: https://github.com/Zakath-Online/Zakath-Integrations
+url: https://zakath.online
+license: Apache-2.0
+version: 0.1.0
+keywords:
+  - zakat
+  - gold-price
+  - silver-price
+  - exchange-rates
+  - typescript

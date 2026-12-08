@@ -5,6 +5,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+
+- Freshness-aware quote caching with `withMetalPriceCache` and `withExchangeRateCache`, a pluggable `QuoteCacheStore`, an LRU `createMemoryStore`, and de-duplication of concurrent requests.
+
 ## [0.1.0] - 2026-12-09
 
 ### Added

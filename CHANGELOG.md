@@ -5,6 +5,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-09
+
 ### Added
 
-- Initial repository scaffolding, tooling, CI and documentation.
+- `MetalPriceProvider` and `ExchangeRateProvider` contracts with validation and normalisation of untrusted payloads.
+- Staleness checks and `firstFreshQuote` fallback with per-provider timeouts.
+- Synthetic mock providers for gold, silver and exchange rates.
+- CI, CodeQL, OpenSSF Scorecard, dependency review and Dependabot.
+
+[Unreleased]: https://github.com/Zakath-Online/Zakath-Integrations/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/Zakath-Online/Zakath-Integrations/releases/tag/v0.1.0

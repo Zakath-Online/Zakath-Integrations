@@ -1,4 +1,5 @@
 import { normalizeCurrency, normalizeDecimal, normalizeTimestamp } from '../normalizers/index.js';
+import type { SecurityPriceQuote } from '../providers/financial-data/index.js';
 import type {
   Clock,
   ExchangeRateQuote,
@@ -59,6 +60,30 @@ export function validateExchangeRate(
   const asOf = normalizeTimestamp(raw.asOf);
   if (!asOf) return invalid(p, 'asOf must be an ISO timestamp with timezone.');
   return { ok: true, value: { base, quote, rate, asOf, source } };
+}
+
+const MAX_INSTRUMENT_LENGTH = 64;
+
+/**
+ * Validates and normalises an untrusted security price payload. The instrument is trimmed
+ * but otherwise kept as given, because Zakath-Engine matches instruments exactly.
+ */
+export function validateSecurityPrice(
+  raw: Record<string, unknown>,
+  source: QuoteSource,
+): ProviderResult<SecurityPriceQuote> {
+  const p = source.provider;
+  const instrument = typeof raw.instrument === 'string' ? raw.instrument.trim() : '';
+  if (!instrument || instrument.length > MAX_INSTRUMENT_LENGTH || /\s/.test(instrument)) {
+    return invalid(p, 'Instrument must be a non-empty identifier without spaces.');
+  }
+  const price = normalizeDecimal(raw.price);
+  if (!price || !isPositive(price)) return invalid(p, 'Price must be a positive decimal.');
+  const currency = normalizeCurrency(raw.currency);
+  if (!currency) return invalid(p, 'Invalid currency code.');
+  const asOf = normalizeTimestamp(raw.asOf);
+  if (!asOf) return invalid(p, 'asOf must be an ISO timestamp with timezone.');
+  return { ok: true, value: { instrument, price, currency, asOf, source } };
 }
 
 /** Returns a `stale` error if the quote is older than `maxAgeMs` (or dated in the future). */

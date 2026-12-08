@@ -48,7 +48,7 @@
 | Troy ounce to gram constant (exact definition)                                                         | Implemented                                                |
 | `FinancialDataProvider` interface for securities                                                       | Planned (interface only)                                   |
 | Real gold, silver and currency providers                                                               | Under research. See [docs/providers.md](docs/providers.md) |
-| Caching layer                                                                                          | Planned                                                    |
+| Freshness-aware caching (`withMetalPriceCache`, `withExchangeRateCache`)                               | Implemented                                                |
 
 ## Technology stack
 
@@ -63,6 +63,7 @@ src/
     financial-data/           planned securities interface
     mock-metal-provider.ts
   adapters/       firstFreshQuote: fallback, timeout, staleness
+  cache/          freshness-aware quote cache and pluggable stores
   normalizers/    decimal, currency and timestamp normalisation
   validators/     payload validation, staleness checks
   types/          data contracts

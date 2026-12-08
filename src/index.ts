@@ -7,6 +7,7 @@ export * from './types/index.js';
 export * from './normalizers/index.js';
 export * from './validators/index.js';
 export * from './adapters/index.js';
+export * from './cache/index.js';
 export { createMockMetalProvider } from './providers/mock-metal-provider.js';
 export type { MockMetalProviderOptions } from './providers/mock-metal-provider.js';
 export { createMockGoldProvider } from './providers/gold/index.js';

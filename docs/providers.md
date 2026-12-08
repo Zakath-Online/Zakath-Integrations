@@ -2,11 +2,12 @@
 
 ## Current providers
 
-| Id            | Data                  | Type           | Attribution                             |
-| ------------- | --------------------- | -------------- | --------------------------------------- |
-| `mock-gold`   | Gold price per gram   | Synthetic mock | "Synthetic test data. Not market data." |
-| `mock-silver` | Silver price per gram | Synthetic mock | Same                                    |
-| `mock-fx`     | Exchange rates        | Synthetic mock | Same                                    |
+| Id                | Data                  | Type           | Attribution                             |
+| ----------------- | --------------------- | -------------- | --------------------------------------- |
+| `mock-gold`       | Gold price per gram   | Synthetic mock | "Synthetic test data. Not market data." |
+| `mock-silver`     | Silver price per gram | Synthetic mock | Same                                    |
+| `mock-fx`         | Exchange rates        | Synthetic mock | Same                                    |
+| `mock-securities` | Security unit prices  | Synthetic mock | Same                                    |
 
 **No real provider has been selected.** Mock data must never be shown to users as market prices.
 

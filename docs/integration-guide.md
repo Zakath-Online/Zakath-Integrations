@@ -38,7 +38,9 @@ The cache follows these rules:
 - **One request per key.** Concurrent requests for the same metal and currency, or currency pair, share a single provider call.
 - **Pluggable storage.** `createMemoryStore` suits a single process. Implement `QuoteCacheStore` to share a cache between instances.
 
-Use `withExchangeRateCache` for exchange rate providers in the same way.
+Use `withExchangeRateCache` for exchange rate providers and `withSecurityPriceCache` for security price providers in the same way.
+
+Security quotes are validated by `validateSecurityPrice` and are structurally compatible with `SecurityPrice` in Zakath-Engine, so they can be passed as `securityPrices`. The instrument is trimmed but its case is kept, because the engine matches instruments exactly. How shares are treated for Zakat is a separate methodology question.
 
 ## Implementing a provider
 

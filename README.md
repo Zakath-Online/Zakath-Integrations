@@ -44,11 +44,11 @@
 | Validation and normalisation of untrusted payloads (decimal strings, ISO currencies, UTC timestamps)   | Implemented                                                |
 | Staleness checks with an injected clock                                                                | Implemented                                                |
 | `firstFreshQuote`: ordered fallback across providers, with per-provider timeouts and aggregated errors | Implemented                                                |
-| Synthetic mock providers for gold, silver and exchange rates                                           | Implemented                                                |
+| Synthetic mock providers for gold, silver, exchange rates and security prices                          | Implemented                                                |
 | Troy ounce to gram constant (exact definition)                                                         | Implemented                                                |
-| `FinancialDataProvider` interface for securities                                                       | Planned (interface only)                                   |
+| `FinancialDataProvider` contract and `validateSecurityPrice` for securities                            | Implemented (mock only)                                    |
 | Real gold, silver and currency providers                                                               | Under research. See [docs/providers.md](docs/providers.md) |
-| Freshness-aware caching (`withMetalPriceCache`, `withExchangeRateCache`)                               | Implemented                                                |
+| Freshness-aware caching (`withMetalPriceCache`, `withExchangeRateCache`, `withSecurityPriceCache`)     | Implemented                                                |
 
 ## Technology stack
 
@@ -60,7 +60,7 @@ TypeScript 6 (strict), Node.js ≥ 22.12, pnpm, Vitest, ESLint, Prettier. There 
 src/
   providers/
     gold/ silver/ currency/   mock providers (real ones once selected)
-    financial-data/           planned securities interface
+    financial-data/           securities contract and mock provider
     mock-metal-provider.ts
   adapters/       firstFreshQuote: fallback, timeout, staleness
   cache/          freshness-aware quote cache and pluggable stores

@@ -14,7 +14,9 @@ export { createMockGoldProvider } from './providers/gold/index.js';
 export { createMockSilverProvider } from './providers/silver/index.js';
 export { createMockExchangeRateProvider } from './providers/currency/index.js';
 export type { MockExchangeRateProviderOptions } from './providers/currency/index.js';
+export { createMockSecurityPriceProvider } from './providers/financial-data/index.js';
 export type {
   FinancialDataProvider,
+  MockSecurityPriceProviderOptions,
   SecurityPriceQuote,
 } from './providers/financial-data/index.js';

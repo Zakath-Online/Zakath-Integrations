@@ -1,12 +1,37 @@
-# zakath-integrations
+<div align="center">
 
-Provider-independent adapters for the valuation data Zakat calculations depend on: gold and silver prices, exchange rates and, later, securities prices. It is part of [Zakath Online](https://github.com/Zakath-Online).
+<a href="https://docs.zakath.online/integrations"><img src=".github/assets/banner.png" alt="Zakath-Integrations, trusted price data" width="100%"></a>
 
-> **Status: development preview (v0.1.0).** The contracts, validation, staleness and outage handling are implemented and tested. **No external data provider has been selected**, and only synthetic mock providers exist. Nothing in this repository fetches real market data.
+<h1>Zakath-Integrations</h1>
+
+<p><strong>Provider-independent adapters for the gold, silver and currency data behind every Zakat calculation.</strong></p>
+
+<p>
+  <a href="https://github.com/Zakath-Online/Zakath-Integrations/actions/workflows/ci.yml"><img src="https://github.com/Zakath-Online/Zakath-Integrations/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-Apache--2.0-0f5132" alt="Licence: Apache-2.0"></a>
+  <img src="https://img.shields.io/badge/version-0.1.0-0b3d2e" alt="Version 0.1.0">
+  <img src="https://img.shields.io/badge/runtime%20deps-0-0b3d2e" alt="Zero runtime dependencies">
+  <img src="https://img.shields.io/badge/providers-mock%20only-c9a227" alt="Providers: mock only">
+</p>
+
+<p>
+  <a href="https://docs.zakath.online/integrations"><strong>Documentation</strong></a> ·
+  <a href="docs/integration-guide.md">Integration guide</a> ·
+  <a href="docs/data-contracts.md">Data contracts</a> ·
+  <a href="docs/providers.md">Provider evaluation</a> ·
+  <a href="CONTRIBUTING.md">Contributing</a>
+</p>
+
+</div>
+
+---
+
+> [!IMPORTANT]
+> **Development preview (v0.1.0).** The contracts, validation, staleness and outage handling are implemented and tested. **No external data provider has been selected**, and only synthetic mock providers exist. Nothing in this repository fetches real market data.
 
 ## Purpose
 
-[zakath-engine](https://github.com/Zakath-Online/zakath-engine) needs timestamped, attributable prices, but it must not depend on any particular vendor. This repository defines the provider interfaces. Every external response passes through validation and normalisation. The result is quotes that are structurally compatible with the engine's `ExchangeRate` and `MetalPrice` inputs.
+[Zakath-Engine](https://github.com/Zakath-Online/Zakath-Engine) needs timestamped, attributable prices, but it must not depend on any particular vendor. This repository defines the provider interfaces. Every external response passes through validation and normalisation. The result is quotes that are structurally compatible with the engine's `ExchangeRate` and `MetalPrice` inputs.
 
 ## Features
 
@@ -50,8 +75,8 @@ Node.js 22.12+ and pnpm 12.
 ## Local setup
 
 ```powershell
-gh repo clone Zakath-Online/zakath-integrations
-cd zakath-integrations
+git clone https://github.com/Zakath-Online/Zakath-Integrations.git
+cd Zakath-Integrations
 pnpm install
 Copy-Item .env.example .env   # optional; mocks need no configuration
 ```
@@ -82,6 +107,15 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Proposing a real provider starts with th
 
 Report vulnerabilities privately; see [SECURITY.md](SECURITY.md). Never commit API keys. Use `.env` (git-ignored) and the variables documented in `.env.example`.
 
-## Related repositories
+## The Zakath Online ecosystem
 
-[zakath-engine](https://github.com/Zakath-Online/zakath-engine) · [zakath-web](https://github.com/Zakath-Online/zakath-web) · [zakath-methodologies](https://github.com/Zakath-Online/zakath-methodologies) · [zakath-docs](https://github.com/Zakath-Online/zakath-docs) · [.github](https://github.com/Zakath-Online/.github)
+| Repository                                                                    | Role                                                                        |
+| ----------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| [Zakath-Engine](https://github.com/Zakath-Online/Zakath-Engine)               | Deterministic calculation engine that consumes these quotes                 |
+| [Zakath-Methodologies](https://github.com/Zakath-Online/Zakath-Methodologies) | Scholarly basis and methodology specifications                              |
+| [Zakath-Web](https://github.com/Zakath-Online/Zakath-Web)                     | Website and calculator at [zakath.online](https://zakath.online)            |
+| **Zakath-Integrations**                                                       | These price and exchange-rate adapters                                      |
+| [Zakath-Docs](https://github.com/Zakath-Online/Zakath-Docs)                   | Ecosystem documentation at [docs.zakath.online](https://docs.zakath.online) |
+| [.github](https://github.com/Zakath-Online/.github)                           | Organisation policies and templates                                         |
+
+<div align="center"><sub>Built in the open by Zakath Online contributors.</sub></div>

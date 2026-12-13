@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Added
 
+- Publishing workflow: a published GitHub release whose tag matches `package.json` runs `pnpm check` and publishes the package to npm with provenance. The package is no longer marked private.
 - Freshness-aware quote caching with `withMetalPriceCache` and `withExchangeRateCache`, a pluggable `QuoteCacheStore`, an LRU `createMemoryStore`, and de-duplication of concurrent requests.
 - `validateSecurityPrice`, a synthetic `createMockSecurityPriceProvider` and `withSecurityPriceCache` for security prices compatible with `SecurityPrice` in Zakath-Engine.
 
